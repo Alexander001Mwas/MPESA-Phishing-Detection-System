@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>M-Pesa SMS Phishing Detector</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+    <script src="js/aframe-components.js" defer></script>
+
+    <script src="js/NLPEngine.js" defer></script>
+    <script src="js/InferenceEngine.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>M-Pesa SMS Phishing Detector</h1>
+        <p>AI-Powered Mobile Money Security System</p>
+    </header>
+
+    <main>
+
+        <section class="scanner">
+            <h2>SMS Security Scanner</h2>
+
+            <p>Enter an SMS message to check for possible fraud:</p>
+
+            <textarea
+                id="smsInput"
+                placeholder="Paste your SMS message here..."
+            ></textarea>
+
+            <button id="analyzeButton">
+                Analyze Message
+            </button>
+
+           <div id="result">
+    <h3>Analysis Result</h3>
+
+    <p id="status">Waiting for an SMS message...</p>
+
+    <p id="score">Fraud Certainty Score: --</p>
+
+    <div id="explanation">
+        <h3>Why was this message flagged?</h3>
+        <ul id="firedRules">
+            <li>No analysis performed yet.</li>
+        </ul>
+    </div>
+
+    <div id="entities">
+        <h3>Extracted Information</h3>
+        <p id="phoneNumbers">Phone Numbers: None</p>
+        <p id="transactionCodes">Transaction Codes: None</p>
+        <p id="paybillNumbers">Paybill Numbers: None</p>
+        <p id="tillNumbers">Till Numbers: None</p>
+    </div>
+</div>
+        </section>
+
+        <section class="visualization">
+            <h2>3D Security Operations Centre</h2>
+
+            <a-scene embedded
+                     background="color: #101827"
+                     style="height: 450px; width: 100%;">
+
+                <a-camera position="0 1.6 5"></a-camera>
+                <!-- 3D Explainable AI Reasoning Panel -->
+
+<a-plane
+    position="3 1.8 -3"
+    width="3"
+    height="2.5"
+    color="#111827">
+</a-plane>
+
+<a-text
+    value="AI REASONING TRACE"
+    position="1.7 2.8 -2.9"
+    color="#38bdf8"
+    width="4">
+</a-text>
+
+<!-- 3D NLP Tokenization Panel -->
+
+<a-plane
+    position="3 0.2 -3"
+    width="3"
+    height="1.5"
+    color="#1e293b">
+</a-plane>
+
+<a-text
+    value="NLP TOKENIZATION"
+    position="1.8 0.75 -2.9"
+    color="#38bdf8"
+    width="4">
+</a-text>
+
+<a-text
+    id="3dTokens"
+    value="Waiting for SMS tokens..."
+    position="1.8 0.35 -2.9"
+    color="white"
+    width="3.5"
+    wrap-count="35">
+</a-text>
+
+<!-- Kenyan Language Detection Panel -->
+
+<a-text
+    value="KENYAN FINANCIAL TERMS"
+    position="1.8 0.0 -2.9"
+    color="#facc15"
+    width="4">
+</a-text>
+
+<a-text
+    id="3dKenyanTerms"
+    value="Waiting for local language analysis..."
+    position="1.8 -0.35 -2.9"
+    color="white"
+    width="3.5"
+    wrap-count="35">
+</a-text>
+
+<!-- 3D Named Entity Recognition Panel -->
+
+<a-plane
+    position="3 -1.2 -3"
+    width="3"
+    height="1.5"
+    color="#172554">
+</a-plane>
+
+<a-text
+    value="NAMED ENTITIES (NER)"
+    position="1.8 -0.65 -2.9"
+    color="#38bdf8"
+    width="4">
+</a-text>
+
+<a-text
+    id="3dEntities"
+    value="Waiting for entity detection..."
+    position="1.8 -1.05 -2.9"
+    color="white"
+    width="3.5"
+    wrap-count="35">
+</a-text>
+
+<a-text
+    id="3dFiredRules"
+    value="Waiting for analysis..."
+    position="1.7 2.4 -2.9"
+    color="white"
+    width="3.5"
+    wrap-count="35">
+</a-text>
+
+<a-text
+    id="3dReasoningTrace"
+    value="Reasoning Trace: Waiting..."
+    position="1.7 1.8 -2.9"
+    color="#00FFFF"
+    width="3.5"
+    wrap-count="35">
+</a-text>
+
+<!-- 3D Certainty Explanation -->
+
+<a-text
+    value="REASONING CERTAINTY"
+    position="1.7 1.95 -2.9"
+    color="#facc15"
+    width="4">
+</a-text>
+
+<a-text
+    id="3dCertainty"
+    value="Certainty: Waiting..."
+    position="1.7 1.65 -2.9"
+    color="white"
+    width="3.5">
+</a-text>
+
+<!-- 3D Rule Evidence Explanation -->
+
+<a-text
+    value="WHY WAS THIS SMS FLAGGED?"
+    position="1.7 1.3 -2.9"
+    color="#facc15"
+    width="4">
+</a-text>
+
+<a-text
+    id="3dExplanation"
+    value="Waiting for reasoning..."
+    position="1.7 1.0 -2.9"
+    color="white"
+    width="3.5"
+    wrap-count="35">
+</a-text>
+                <!-- 3D Smartphone -->
+<a-box
+    id="smartphone"
+    position="-2 1.5 -2"
+    width="1.3"
+    height="2.3"
+    depth="0.12"
+    color="#111827"
+    radius="0.08">
+</a-box>
+
+<!-- Smartphone Screen -->
+<a-plane
+    position="-2 1.5 -1.93"
+    width="1.12"
+    height="2.05"
+    color="#e5e7eb">
+</a-plane>
+
+<!-- Phone Heading -->
+<a-text
+    value="M-PESA SMS"
+    position="-2.48 2.35 -1.91"
+    color="#16a34a"
+    width="2.2">
+</a-text>
+
+<!-- Message Display -->
+<a-text
+    id="phoneMessage"
+    value="Waiting for SMS analysis..."
+    position="-2.48 1.9 -1.91"
+    color="#111827"
+    width="2.1"
+    wrap-count="20">
+</a-text>
+
+                <a-plane
+                    position="0 0 0"
+                    rotation="-90 0 0"
+                    width="12"
+                    height="12"
+                    color="#172554">
+                </a-plane>
+
+                <a-box
+    id="threatIndicator"
+    position="0 1 -3"
+    color="green"
+    threat-monitor="score: 0; status: WAITING"
+    depth="1"
+    height="1"
+    width="1">
+</a-box>
+
+                <a-text
+                    value="M-PESA SECURITY"
+                    position="-1.05 1.6 0.15"
+                    color="white"
+                    width="4">
+                </a-text>
+
+                <a-text
+                    value="THREAT MONITORING"
+                    position="-1.05 1.2 0.15"
+                    color="#facc15"
+                    width="4">
+                </a-text>
+
+                <a-text
+    id="3dThreatScore"
+    value="FRAUD SCORE: 0%"
+    position="-2 2 -3"
+    color="#00ff00"
+    width="5">
+</a-text>
+
+<a-text
+    id="3dThreatStatus"
+    value="THREAT LEVEL: WAITING"
+    position="-2 1.6 -3"
+    color="white"
+    width="5">
+</a-text>
+
+<!-- 3D Threat Gauge Background -->
+<a-box
+    position="1.2 1.5 -3"
+    width="2.5"
+    height="0.25"
+    depth="0.1"
+    color="#374151">
+</a-box>
+
+<!-- 3D Threat Gauge Fill -->
+<a-box
+    id="threatGauge"
+    position="0.05 1.5 -2.93"
+    width="0.05"
+    height="0.18"
+    depth="0.05"
+    color="green">
+</a-box>
+
+<!-- Gauge Label -->
+<a-text
+    value="THREAT METER"
+    position="0.2 1.9 -3"
+    color="white"
+    width="3">
+</a-text>
+
+                <a-light type="ambient" color="#ffffff" intensity="0.8"></a-light>
+
+                <a-light type="directional" position="2 4 3" intensity="1"></a-light>
+
+            </a-scene>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>COM 316 - Artificial Intelligence and Expert Systems</p>
+        <p>Group B - Natural Language Processing Project</p>
+    </footer>
+
+</body>
+</html>

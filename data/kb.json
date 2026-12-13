@@ -1,0 +1,312 @@
+
+{
+  "system": "M-Pesa SMS Phishing Detection Expert System",
+  "version": "1.0",
+  "rules": [
+    {
+      "id": "R01",
+      "description": "Account blocking threat with urgent action",
+      "all": [
+        {"type": "phrase", "values": ["account blocked", "account suspended"]},
+        {"type": "phrase", "values": ["immediately", "urgent", "right now"]}
+      ],
+      "conclusion": "Possible account blocking scam",
+      "certainty": 0.90
+    },
+    {
+      "id": "R02",
+      "description": "Urgent reversal request with callback number",
+      "all": [
+        {"type": "phrase", "values": ["reverse immediately", "reverse now"]},
+        {"type": "entity", "values": ["phoneNumbers"]}
+      ],
+      "conclusion": "Suspicious reversal instruction",
+      "certainty": 0.95
+    },
+    {
+      "id": "R03",
+      "description": "PIN request with account verification",
+      "all": [
+        {"type": "phrase", "values": ["verify your account", "confirm your account"]},
+        {"type": "phrase", "values": ["pin", "password"]}
+      ],
+      "conclusion": "Possible credential theft",
+      "certainty": 0.95
+    },
+    {
+      "id": "R04",
+      "description": "Prize claim with payment request",
+      "all": [
+        {"type": "phrase", "values": ["you have won", "claim your prize"]},
+        {"type": "phrase", "values": ["send money", "pay a fee"]}
+      ],
+      "conclusion": "Possible fake prize scam",
+      "certainty": 0.90
+    },
+    {
+      "id": "R05",
+      "description": "Threat of financial loss with urgent instruction",
+      "all": [
+        {"type": "phrase", "values": ["lose your money", "losing your money"]},
+        {"type": "phrase", "values": ["act now", "immediately"]}
+      ],
+      "conclusion": "Financial intimidation attempt",
+      "certainty": 0.90
+    },
+    {
+      "id": "R06",
+      "description": "Suspicious callback request with urgency",
+      "all": [
+        {"type": "phrase", "values": ["call now", "call immediately", "contact urgently"]},
+        {"type": "entity", "values": ["phoneNumbers"]}
+      ],
+      "conclusion": "Possible fraudulent callback",
+      "certainty": 0.85
+    },
+    {
+      "id": "R07",
+      "description": "Fake account upgrade with PIN request",
+      "all": [
+        {"type": "phrase", "values": ["upgrade your account", "update your account"]},
+        {"type": "phrase", "values": ["pin", "secret code"]}
+      ],
+      "conclusion": "Possible account credential theft",
+      "certainty": 0.90
+    },
+    {
+      "id": "R08",
+      "description": "Fake transaction confirmation requesting credentials",
+      "all": [
+        {"type": "phrase", "values": ["confirm transaction", "verify transaction"]},
+        {"type": "phrase", "values": ["password", "pin"]}
+      ],
+      "conclusion": "Possible transaction fraud",
+      "certainty": 0.90
+    },
+    {
+      "id": "R09",
+      "description": "Suspicious payment instruction with Paybill",
+      "all": [
+        {"type": "entity", "values": ["paybillNumbers"]},
+        {"type": "phrase", "values": ["send money", "make payment"]}
+      ],
+      "conclusion": "Payment instruction requires verification",
+      "certainty": 0.65
+    },
+    {
+      "id": "R10",
+      "description": "Suspicious payment instruction with Till number",
+      "all": [
+        {"type": "entity", "values": ["tillNumbers"]},
+        {"type": "phrase", "values": ["pay now", "make payment"]}
+      ],
+      "conclusion": "Possible suspicious Till payment",
+      "certainty": 0.65
+    },
+    {
+      "id": "R11",
+      "description": "Fake M-Pesa reward with urgency",
+      "all": [
+        {"type": "phrase", "values": ["mpesa reward", "special reward"]},
+        {"type": "phrase", "values": ["claim now", "limited time"]}
+      ],
+      "conclusion": "Possible reward manipulation",
+      "certainty": 0.85
+    },
+    {
+      "id": "R12",
+      "description": "Threat of account closure with callback",
+      "all": [
+        {"type": "phrase", "values": ["account will be closed", "close your account"]},
+        {"type": "entity", "values": ["phoneNumbers"]}
+      ],
+      "conclusion": "Possible account closure scam",
+      "certainty": 0.90
+    },
+    {
+      "id": "R13",
+      "description": "Suspicious refund request with callback",
+      "all": [
+        {"type": "phrase", "values": ["claim refund", "receive refund"]},
+        {"type": "entity", "values": ["phoneNumbers"]}
+      ],
+      "conclusion": "Possible fraudulent refund request",
+      "certainty": 0.85
+    },
+    {
+      "id": "R14",
+      "description": "Fake support request for confidential PIN",
+      "all": [
+        {"type": "phrase", "values": ["customer care", "support team"]},
+        {"type": "phrase", "values": ["send your pin", "share your pin"]}
+      ],
+      "conclusion": "Possible impersonation of support staff",
+      "certainty": 0.95
+    },
+    {
+      "id": "R15",
+      "description": "Suspicious transaction code with reversal request",
+      "all": [
+        {"type": "entity", "values": ["transactionCodes"]},
+        {"type": "phrase", "values": ["reverse transaction", "refund transaction"]}
+      ],
+      "conclusion": "Transaction reference used in suspicious instruction",
+      "certainty": 0.80
+    },
+    {
+      "id": "R16",
+      "description": "Fake security alert with credential request",
+      "all": [
+        {"type": "phrase", "values": ["security alert", "security warning"]},
+        {"type": "phrase", "values": ["enter your pin", "provide password"]}
+      ],
+      "conclusion": "Possible security impersonation",
+      "certainty": 0.95
+    },
+    {
+      "id": "R17",
+      "description": "Urgent account verification with callback",
+      "all": [
+        {"type": "phrase", "values": ["verify immediately", "verification required"]},
+        {"type": "entity", "values": ["phoneNumbers"]}
+      ],
+      "conclusion": "Possible fraudulent verification request",
+      "certainty": 0.85
+    },
+    {
+      "id": "R18",
+      "description": "Fake loan offer requesting advance payment",
+      "all": [
+        {"type": "phrase", "values": ["instant loan", "loan approved"]},
+        {"type": "phrase", "values": ["processing fee", "pay upfront"]}
+      ],
+      "conclusion": "Possible advance-fee loan scam",
+      "certainty": 0.90
+    },
+    {
+      "id": "R19",
+      "description": "Suspicious payment confirmation with urgency",
+      "all": [
+        {"type": "phrase", "values": ["payment failed", "payment pending"]},
+        {"type": "phrase", "values": ["pay again", "retry payment"]}
+      ],
+      "conclusion": "Possible payment manipulation",
+      "certainty": 0.75
+    },
+    {
+      "id": "R20",
+      "description": "Fake prize notification with callback",
+      "all": [
+        {"type": "phrase", "values": ["congratulations", "you are a winner"]},
+        {"type": "entity", "values": ["phoneNumbers"]}
+      ],
+      "conclusion": "Possible prize impersonation",
+      "certainty": 0.80
+    },
+    {
+      "id": "R21",
+      "description": "Threatening message with money transfer instruction",
+      "all": [
+        {"type": "phrase", "values": ["lose access", "account blocked"]},
+        {"type": "phrase", "values": ["transfer money", "send money"]}
+      ],
+      "conclusion": "Possible coercive money transfer",
+      "certainty": 0.95
+    },
+    {
+      "id": "R22",
+      "description": "Suspicious request to share a one-time code",
+      "all": [
+        {"type": "phrase", "values": ["verification code", "one time code"]},
+        {"type": "phrase", "values": ["share the code", "send the code"]}
+      ],
+      "conclusion": "Possible one-time code theft",
+      "certainty": 0.95
+    },
+    {
+      "id": "R23",
+      "description": "Fake transaction dispute with urgent callback",
+      "all": [
+        {"type": "phrase", "values": ["disputed transaction", "wrong transaction"]},
+        {"type": "entity", "values": ["phoneNumbers"]}
+      ],
+      "conclusion": "Possible transaction dispute impersonation",
+      "certainty": 0.85
+    },
+    {
+      "id": "R24",
+      "description": "Suspicious account recovery with password request",
+      "all": [
+        {"type": "phrase", "values": ["recover your account", "restore your account"]},
+        {"type": "phrase", "values": ["password", "pin"]}
+      ],
+      "conclusion": "Possible account recovery scam",
+      "certainty": 0.90
+    },
+    {
+      "id": "R25",
+      "description": "Urgent payment demand with suspicious callback",
+      "all": [
+        {"type": "phrase", "values": ["pay immediately", "payment required"]},
+        {"type": "entity", "values": ["phoneNumbers"]}
+      ],
+      "conclusion": "Possible coercive payment request",
+      "certainty": 0.85
+    },
+    {
+      "id": "R26",
+      "description": "Combine account blocking and financial intimidation evidence",
+      "all": [
+        {
+          "type": "fact",
+          "values": [
+            "Possible account blocking scam"
+          ]
+        },
+        {
+          "type": "fact",
+          "values": [
+            "Financial intimidation attempt"
+          ]
+        }
+      ],
+      "conclusion": "High confidence account intimidation scam",
+      "certainty": 0.95
+    },
+    {
+      "id": "R27",
+      "description": "Combine fraudulent callback and verification evidence",
+      "all": [
+        {
+          "type": "fact",
+          "values": [
+            "Possible fraudulent callback"
+          ]
+        },
+        {
+          "type": "fact",
+          "values": [
+            "Possible fraudulent verification request"
+          ]
+        }
+      ],
+      "conclusion": "Possible coordinated mobile money phishing",
+      "certainty": 0.95
+    },
+    {
+      "id": "R28",
+      "description": "Derive a high-risk classification from combined phishing evidence",
+      "all": [
+        {
+          "type": "fact",
+          "values": [
+            "Possible coordinated mobile money phishing"
+          ]
+        }
+      ],
+      "conclusion": "High risk mobile money phishing detected",
+      "certainty": 0.98
+    }
+    
+  ]
+}
